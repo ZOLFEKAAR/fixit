@@ -8,38 +8,19 @@
 ```
 mobile/lib/
 ├── main.dart
-├── app/                  app widget, root providers, router
-├── core/
-│   ├── constants/        app_colors, app_theme, spacing, durations
-│   ├── network/          api_client, auth_interceptor, api_exception, endpoints
-│   │   └── platform/     mobile and web session handling
-│   ├── utils/            pref_helper, validators, formatters
-│   ├── cache/            cache_store (encrypted hive_ce)
-│   ├── polling/          polling_controller
-│   └── widgets/          buttons, fields, loading, empty and error views
+├── app.dart              app widget and root providers
+├── core/                 theme, router, extensions, network, cache, utils
+├── models/               immutable data models
+├── services/             repository interfaces; mock and API implementations
+├── widgets/              shared reusable UI
 ├── l10n/                 app_ar.arb, app_en.arb
-└── features/
-    ├── auth/
-    ├── profile/          profile, addresses
-    ├── catalog/          services, locations
-    ├── bookings/         customer create, list, detail
-    ├── jobs/             technician offers and active job
-    ├── onboarding/       technician application
-    ├── notifications/
-    └── admin/            applications, users, catalog, bookings, disputes, reports
+└── features/<name>/
+    ├── providers/        screen state
+    ├── screens/
+    └── widgets/          widgets used by this feature only
 ```
 
-Each feature has the same shape:
-
-```
-feature/
-├── data/        models and repository
-├── providers/   screen state
-├── screens/
-└── widgets/
-```
-
-**Rules:** `core/` never imports from `features/`. Screens talk to providers, providers to repositories, repositories to the API and cache. Customer and Technician share the booking model and detail widgets.
+**Rules:** screens talk to providers, providers to repository interfaces in `services/`. `models/`, `services/`, `widgets/` and `core/` never import from `features/`, except `core/router`, which connects the screens.
 
 ## 2. Providers
 

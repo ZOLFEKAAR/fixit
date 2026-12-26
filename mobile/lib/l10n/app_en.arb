@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "appName": "FixIt",
+  "loading": "Loading",
+  "retry": "Retry",
+  "signOut": "Sign out",
+  "restoreFailedTitle": "We couldn't open your account",
+  "restoreFailedBody": "Check your internet connection and try again.",
+  "suspendedTitle": "Account suspended",
+  "suspendedBody": "Your account has been suspended. Contact FixIt support.",
+  "signInTitle": "Sign in",
+  "homeTitle": "Home",
+  "screenComingNext": "This screen is not built yet.",
+  "offlineNotice": "You're offline.",
+  "statusPending": "Pending",
+  "statusAccepted": "Accepted",
+  "statusOnTheWay": "On the way",
+  "statusInProgress": "In progress",
+  "statusCompleted": "Completed",
+  "statusCancelled": "Cancelled"
+}

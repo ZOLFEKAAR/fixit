@@ -1,0 +1,21 @@
+{
+  "@@locale": "ar",
+  "appName": "FixIt",
+  "loading": "جارٍ التحميل",
+  "retry": "إعادة المحاولة",
+  "signOut": "تسجيل الخروج",
+  "restoreFailedTitle": "تعذّر فتح حسابك",
+  "restoreFailedBody": "تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
+  "suspendedTitle": "الحساب موقوف",
+  "suspendedBody": "تم إيقاف حسابك. تواصل مع دعم FixIt.",
+  "signInTitle": "تسجيل الدخول",
+  "homeTitle": "الرئيسية",
+  "screenComingNext": "لم تُبنَ هذه الشاشة بعد.",
+  "offlineNotice": "أنت غير متصل بالإنترنت.",
+  "statusPending": "قيد الانتظار",
+  "statusAccepted": "تم القبول",
+  "statusOnTheWay": "في الطريق",
+  "statusInProgress": "قيد التنفيذ",
+  "statusCompleted": "مكتمل",
+  "statusCancelled": "ملغى"
+}
