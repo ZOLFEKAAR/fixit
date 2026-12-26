@@ -38,7 +38,48 @@ docs/      Requirements, architecture and design
 6. [Security and deployment](docs/05-security-deployment.md)
 7. [UI/UX design](docs/06-ui-ux-design.md)
 
-Setup instructions will be added as each part is built.
+## Backend setup (Windows)
+
+Needs Python 3.14 and PostgreSQL. Run in PowerShell.
+
+1. Create the database (change the PostgreSQL version in the path if needed):
+
+   ```powershell
+   & "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h 127.0.0.1
+   ```
+
+   ```sql
+   CREATE ROLE fixit LOGIN CREATEDB;
+   \password fixit
+   CREATE DATABASE fixit OWNER fixit ENCODING 'UTF8' TEMPLATE template0;
+   \q
+   ```
+
+2. Install and configure:
+
+   ```powershell
+   cd backend
+   py -3.14 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+   Copy-Item .env.example .env
+   ```
+
+   In `.env`, set `DB_PASSWORD`, and set `DJANGO_SECRET_KEY` to the output of:
+
+   ```powershell
+   python -c "import secrets; print(secrets.token_urlsafe(50))"
+   ```
+
+3. Run:
+
+   ```powershell
+   python manage.py migrate
+   python manage.py test
+   python manage.py runserver
+   ```
+
+To create an Admin account: `python manage.py createsuperuser`
 
 ## License
 

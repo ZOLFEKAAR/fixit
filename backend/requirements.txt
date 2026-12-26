@@ -1,0 +1,9 @@
+# Pinned versions. Django 5.2 is the long-term support (LTS) release.
+Django==5.2.20
+psycopg[binary]==3.3.10
+django-environ==0.14.0
+
+# Sub-dependencies, pinned for repeatable installs.
+asgiref==3.12.1
+sqlparse==0.6.1
+tzdata==2026.3; sys_platform == "win32"
